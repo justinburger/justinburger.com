@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $repos := partial "repos.html" . }}
+{{- $forks := 0 }}
+{{- with hugo.Data.repos }}{{ $forks = len (where .repos "fork" true) }}{{ end }}
+<section class="page-head wrap split">
+  <p class="label">Projects</p>
+  <div>
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+  </div>
+</section>
+
+{{- with .RegularPages.ByWeight }}
+<section class="band wrap split" aria-labelledby="h-featured">
+  <header class="band-head">
+    <span class="band-num">01</span>
+    <h2 id="h-featured">Featured</h2>
+  </header>
+  <div class="band-body">
+    <div class="cards">
+      {{- range . }}
+      {{ partial "project-card.html" . }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="band wrap split" aria-labelledby="h-github">
+  <header class="band-head">
+    <span class="band-num">02</span>
+    <h2 id="h-github">On GitHub</h2>
+    <p class="band-note">{{ len $repos }} public {{ cond (eq (len $repos) 1) "repository" "repositories" }}, newest first.</p>
+  </header>
+  <div class="band-body">
+    {{ partial "repo-list.html" (dict "repos" $repos) }}
+    <p class="more">
+      {{- if and (gt $forks 0) (not site.Params.projects.showForks) }}<span class="quiet">{{ $forks }} forks of other people's projects are left out.</span> {{ end -}}
+      <a href="https://github.com/{{ site.Params.github }}?tab=repositories">See everything on GitHub <span aria-hidden="true">&#8599;</span></a>
+    </p>
+  </div>
+</section>
+{{ end }}

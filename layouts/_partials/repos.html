@@ -1,0 +1,12 @@
+{{- /* The public repositories to show, newest push first. Returns a slice. */ -}}
+{{- $hide := site.Params.projects.hide | default slice -}}
+{{- $showForks := site.Params.projects.showForks | default false -}}
+{{- $out := slice -}}
+{{- with hugo.Data.repos -}}
+  {{- range .repos -}}
+    {{- if and (or $showForks (not .fork)) (not (in $hide .name)) -}}
+      {{- $out = $out | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

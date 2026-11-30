@@ -1,0 +1,26 @@
+# The Links section, on the home page and at /links/.
+# Add a link by copying three lines. `note` is optional.
+
+- group: Elsewhere
+  items:
+    - name: GitHub
+      url: https://github.com/justinburger
+      note: Code, open source projects and print files.
+    - name: LinkedIn
+      url: https://www.linkedin.com/pub/justin-burger/2/458/b40
+      note: Work history.
+
+- group: The farm
+  items:
+    - name: Burger Family Farm
+      url: https://burgerfamilyfarm.com
+      note: We grow fruits and vegetables in Yacolt, Washington.
+    - name: Instagram
+      url: https://www.instagram.com/burgerfamilyfarmwa/
+      note: What is growing, in pictures.
+
+- group: This site
+  items:
+    - name: RSS feed
+      url: /blog/index.xml
+      note: New blog posts in your feed reader.

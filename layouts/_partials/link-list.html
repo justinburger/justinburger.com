@@ -1,0 +1,21 @@
+{{- /* Every group in data/links.yaml. */ -}}
+<div class="link-groups">
+  {{- range hugo.Data.links }}
+  <section class="link-group">
+    <h3 class="label">{{ .group }}</h3>
+    <ul class="links">
+      {{- range .items }}
+      {{- $external := strings.HasPrefix .url "http" }}
+      <li>
+        <a href="{{ .url }}" {{- if $external }} rel="me noopener"{{ end }}>
+          <span class="link-name">{{ .name }}</span>
+          <span class="link-arrow" aria-hidden="true">{{ if $external }}&#8599;{{ else }}&rarr;{{ end }}</span>
+          <span class="link-host">{{ if $external }}{{ (urls.Parse .url).Host | strings.TrimPrefix "www." }}{{ else }}{{ .url }}{{ end }}</span>
+          {{- with .note }}<span class="link-note">{{ . }}</span>{{ end }}
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>

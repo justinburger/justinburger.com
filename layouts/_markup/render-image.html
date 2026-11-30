@@ -1,0 +1,9 @@
+{{- /* Images that sit next to a post or project page are resized and served as WebP. */ -}}
+{{- $alt := .PlainText -}}
+{{- with .Page.Resources.GetMatch .Destination -}}
+  {{- $img := . -}}
+  {{- if gt .Width 1400 }}{{ $img = .Resize "1400x webp" }}{{ else }}{{ $img = .Resize (printf "%dx webp" .Width) }}{{ end -}}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- end -}}

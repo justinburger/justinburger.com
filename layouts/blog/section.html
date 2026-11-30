@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="page-head wrap split">
+  <p class="label">Blog</p>
+  <div>
+    <h1>{{ .Title }}</h1>
+    {{- with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+  </div>
+</section>
+{{- range .RegularPages.GroupByDate "2006" }}
+<section class="band wrap split" aria-label="Posts from {{ .Key }}">
+  <header class="band-head">
+    <h2 class="band-year">{{ .Key }}</h2>
+  </header>
+  <div class="band-body">
+    {{ partial "post-list.html" (dict "pages" .Pages) }}
+  </div>
+</section>
+{{- else }}
+<section class="band wrap split">
+  <span></span>
+  <p class="quiet">Nothing here yet.</p>
+</section>
+{{- end }}
+{{ end }}

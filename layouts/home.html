@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{- $projects := (where site.RegularPages "Section" "projects").ByWeight }}
+{{- $posts := where site.RegularPages "Section" "blog" }}
+<section class="hero wrap split">
+  <p class="label hero-label">{{ site.Params.author }}<br>{{ site.Params.location }}</p>
+  <div>
+    <h1 class="hero-title"><span class="vh">{{ site.Params.author }}: </span>{{ range site.Params.roles }}<span>{{ . }}</span> {{ end }}</h1>
+    <div class="lede">{{ .Content }}</div>
+    {{- with site.Params.facts }}
+    <dl class="facts">
+      {{- range . }}
+      <div>
+        <dt>{{ .label }}</dt>
+        <dd>{{ if .url }}<a href="{{ .url }}">{{ .value }}</a>{{ else }}{{ .value }}{{ end }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
+  </div>
+</section>
+
+<section class="band wrap split" aria-labelledby="h-projects">
+  <header class="band-head">
+    <span class="band-num">01</span>
+    <h2 id="h-projects">Projects</h2>
+  </header>
+  <div class="band-body">
+    <div class="cards">
+      {{- range $projects }}
+      {{ partial "project-card.html" . }}
+      {{- end }}
+    </div>
+    {{- /* The cards above already cover their own repositories; list the rest. */ -}}
+    {{- $carded := slice }}
+    {{- range $projects }}{{ with .Params.repo }}{{ $carded = $carded | append . }}{{ end }}{{ end }}
+    {{- $rest := slice }}
+    {{- range partial "repos.html" . }}{{ if not (in $carded .name) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+    {{- with $rest }}
+    <h3 class="label sub">More on GitHub</h3>
+    {{ partial "repo-list.html" (dict "repos" (first (site.Params.projects.homeCount | default 6) .)) }}
+    {{- end }}
+    <p class="more"><a href="/projects/">All projects and repositories <span aria-hidden="true">&rarr;</span></a></p>
+  </div>
+</section>
+
+<section class="band wrap split" aria-labelledby="h-blog">
+  <header class="band-head">
+    <span class="band-num">02</span>
+    <h2 id="h-blog">Blog</h2>
+  </header>
+  <div class="band-body">
+    {{ partial "post-list.html" (dict "pages" (first 5 $posts)) }}
+    {{- if gt (len $posts) 5 }}
+    <p class="more"><a href="/blog/">All {{ len $posts }} posts <span aria-hidden="true">&rarr;</span></a></p>
+    {{- end }}
+  </div>
+</section>
+
+<section class="band wrap split" aria-labelledby="h-links">
+  <header class="band-head">
+    <span class="band-num">03</span>
+    <h2 id="h-links">Links</h2>
+  </header>
+  <div class="band-body">
+    {{ partial "link-list.html" . }}
+  </div>
+</section>
+{{ end }}

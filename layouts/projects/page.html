@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $repo := partial "repo-for.html" . }}
+<article>
+  <header class="page-head wrap split">
+    <p class="label"><a href="/projects/">&larr; Projects</a></p>
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+      <ul class="meta">
+        {{- with $repo.language }}<li>{{ partial "lang-dot.html" . }}</li>{{ end }}
+        {{- with $repo.license }}<li>{{ . }} license</li>{{ end }}
+        {{- with $repo.updated }}<li>Updated {{ time.AsTime . | time.Format "Jan 2006" }}</li>{{ end }}
+        {{- if gt ($repo.stars | default 0) 0 }}<li>&#9733; {{ $repo.stars }}</li>{{ end }}
+      </ul>
+      <p class="actions">
+        {{- with $repo.url }}<a class="btn" href="{{ . }}">View on GitHub <span aria-hidden="true">&#8599;</span></a>{{ end }}
+        {{- range .Params.links }}<a class="btn" href="{{ .url }}">{{ .name }}</a>{{ end }}
+      </p>
+    </div>
+  </header>
+  <div class="wrap split body-row">
+    <aside class="side">
+      {{- with $repo.topics }}
+      <p class="label">Topics</p>
+      <ul class="chips">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{- end }}
+    </aside>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</article>
+{{ end }}

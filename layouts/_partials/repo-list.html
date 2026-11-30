@@ -1,0 +1,20 @@
+{{- /* Context: dict "repos" <slice>. One row per repository. */ -}}
+<ul class="repos">
+  {{- range .repos }}
+  <li>
+    <a class="repo-name" href="{{ .url }}">{{ .name }}</a>
+    <span class="repo-desc">
+      {{- with .description }}{{ . }}{{ else }}<span class="quiet">No description yet.</span>{{ end -}}
+      {{- if .archived }} <span class="tag">Archived</span>{{ end -}}
+      {{- if .fork }} <span class="tag">Fork</span>{{ end -}}
+    </span>
+    <span class="repo-lang">
+      {{- partial "lang-dot.html" .language -}}
+      {{- if gt .stars 0 }}<span class="stars" title="GitHub stars">&#9733; {{ .stars }}</span>{{ end -}}
+    </span>
+    {{- with .updated }}
+    <time class="repo-date" datetime="{{ . }}" title="Last push">{{ time.AsTime . | time.Format "2006" }}</time>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>

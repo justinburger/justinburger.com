@@ -1,0 +1,28 @@
+{{ define "main" }}
+<article>
+  <header class="page-head wrap split">
+    <p class="label"><a href="/blog/">&larr; Blog</a></p>
+    <div>
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+      <ul class="meta">
+        <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "January 2, 2006" }}</time></li>
+        <li>{{ .ReadingTime }} min read</li>
+      </ul>
+    </div>
+  </header>
+  <div class="wrap split body-row">
+    <span></span>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="wrap split pager" aria-label="More posts">
+    <span></span>
+    <div class="pager-links">
+      {{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><span class="label">Older</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><span class="label">Newer</span>{{ .Title }}</a>{{ end }}
+    </div>
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

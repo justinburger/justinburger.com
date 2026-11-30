@@ -1,0 +1,5 @@
+{{- /* A language name with its GitHub colour dot. Context: the language string. */ -}}
+{{- $colors := dict "Go" "#00add8" "Python" "#3572a5" "JavaScript" "#d4b72a" "TypeScript" "#3178c6" "PHP" "#4f5d95" "Java" "#b07219" "C" "#6e6e6e" "C++" "#f34b7d" "Objective-C" "#438eff" "Swift" "#f05138" "Rust" "#dea584" "Shell" "#5aa02c" "Dockerfile" "#384d54" "HTML" "#e34c26" "CSS" "#663399" "OpenSCAD" "#c9a400" -}}
+{{- with . -}}
+<span class="lang"><i class="dot" style="--c:{{ index $colors . | default "#8a8578" }}"></i>{{ . }}</span>
+{{- end -}}

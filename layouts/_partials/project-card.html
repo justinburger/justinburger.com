@@ -1,0 +1,20 @@
+{{- /* Context: a page in content/projects. */ -}}
+{{- $repo := partial "repo-for.html" . -}}
+<article class="card">
+  {{- with .Params.image }}{{ with $.Resources.GetMatch . }}
+  {{- $img := .Fit "960x720 webp" }}
+  <div class="card-media{{ if eq $.Params.imageFit "contain" }} contain{{ end }}">
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="" loading="lazy" decoding="async">
+  </div>
+  {{- end }}{{ end }}
+  <div class="card-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ or .Params.summary .Summary | plainify }}</p>
+    <ul class="meta">
+      {{- with $repo.language }}<li>{{ partial "lang-dot.html" . }}</li>{{ end }}
+      {{- with $repo.license }}<li>{{ . }}</li>{{ end }}
+      {{- with $repo.updated }}<li>Updated {{ time.AsTime . | time.Format "Jan 2006" }}</li>{{ end }}
+      {{- if gt ($repo.stars | default 0) 0 }}<li>&#9733; {{ $repo.stars }}</li>{{ end }}
+    </ul>
+  </div>
+</article>

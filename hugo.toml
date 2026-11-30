@@ -1,0 +1,70 @@
+baseURL = "https://justinburger.com/"
+title = "Justin Burger"
+locale = "en-us"
+timeZone = "America/Los_Angeles"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+# Everything on the home page that is not a blog post, a project page or a
+# link comes from this block. Edit it here; no template changes needed.
+[params]
+  description = "Justin Burger is a software engineer, engineering leader and farmer in Yacolt, Washington."
+  author = "Justin Burger"
+  location = "Yacolt, Washington"
+  github = "justinburger"
+  # The big headline on the home page, one line each.
+  roles = ["Software engineer.", "Engineering leader.", "Farmer."]
+
+  # The row of facts under the intro. `url` is optional.
+  [[params.facts]]
+    label = "Based in"
+    value = "Yacolt, Washington"
+  [[params.facts]]
+    label = "Work"
+    value = "Engineering leadership"
+  [[params.facts]]
+    label = "Farm"
+    value = "Burger Family Farm"
+    url = "https://burgerfamilyfarm.com"
+  [[params.facts]]
+    label = "Code"
+    value = "github.com/justinburger"
+    url = "https://github.com/justinburger"
+
+  [params.projects]
+    showForks = false   # true lists forks of other people's repositories too
+    hide = []           # repository names to leave off the list, e.g. ["AppIn59"]
+    homeCount = 6       # how many repositories the home page shows
+
+[menus]
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 10
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 20
+  [[menus.main]]
+    name = "Links"
+    pageRef = "/links"
+    weight = 30
+
+# The only feed is the blog's, at /blog/index.xml (set in content/blog/_index.md).
+[outputs]
+  home = ["html"]
+  section = ["html"]
+
+[services.rss]
+  limit = 30
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 84

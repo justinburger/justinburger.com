@@ -1,0 +1,10 @@
+{{- /* The GitHub data for a project page's `repo`, or an empty map. */ -}}
+{{- $repo := dict -}}
+{{- with .Params.repo -}}
+  {{- with hugo.Data.repos -}}
+    {{- range where .repos "name" $.Params.repo -}}
+      {{- $repo = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $repo -}}

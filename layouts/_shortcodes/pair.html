@@ -1,0 +1,11 @@
+{{- /* Two or three images side by side: {{< pair "a.png|Alt text" "b.png|Alt text" >}} */ -}}
+<div class="pair">
+{{- range .Params }}
+  {{- $parts := split . "|" }}
+  {{- $alt := cond (gt (len $parts) 1) (index $parts 1) "" }}
+  {{- with $.Page.Resources.GetMatch (index $parts 0) }}
+  {{- $img := .Resize "900x webp" }}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- end }}
+{{- end }}
+</div>

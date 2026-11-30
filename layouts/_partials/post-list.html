@@ -1,0 +1,18 @@
+{{- /* Context: dict "pages" <pages>. */ -}}
+{{- with .pages }}
+<ul class="posts">
+  {{- range . }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time>
+    <div>
+      <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with or .Params.summary .Summary }}
+      <p>{{ . | plainify | htmlUnescape }}</p>
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="quiet">Nothing here yet.</p>
+{{- end }}

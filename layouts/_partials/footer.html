@@ -1,0 +1,10 @@
+<footer class="site-foot wrap">
+  <p>&copy; {{ now.Year }} {{ site.Params.author }}</p>
+  <ul>
+    {{- range site.Menus.main }}
+    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+    {{- end }}
+    <li><a href="/blog/index.xml">RSS</a></li>
+    <li><a href="https://github.com/{{ site.Params.github }}" rel="me">GitHub</a></li>
+  </ul>
+</footer>
