@@ -24,11 +24,11 @@ Each node is one printed ASA enclosure about 120 mm across that clamps to a post
 | **Radio** | LoRa at 918.0 MHz, every node straight to one gateway (a star, not a mesh) |
 | **Power** | Two lithium AA cells, about 0.8 mAh a day by estimate |
 | **Cost** | About $44 per node with filament |
-| **Printing** | About 12 hours and 293 g of white ASA per node, two plates, no supports |
+| **Printing** | About 12 hours and 295 g of white ASA per node, two plates, no supports |
 
 ## How it works
 
-A node wakes, reads its sensors, sends one 22-byte packet and goes back to sleep. The gateway listens all the time and forwards every packet over WiFi to a small ingest service, which checks it, stores the raw values and applies calibration when the data is read. From there the readings go to the same dashboards as the rest of the farm's monitoring.
+A node wakes, reads its sensors, sends one 22-byte packet and goes back to sleep. The gateway listens all the time and forwards every packet over WiFi to a small ingest service, which checks it, stores the raw values and applies calibration when the data is read. From there the readings go to the same dashboards as the rest of the farm's monitoring. The gateway has its own printed box and is powered over its Ethernet cable.
 
 Nodes send raw sensor values and a running count of bucket tips. Calibration lives on the server, so correcting a node re-scales its whole history, and a lost packet never loses rain.
 
