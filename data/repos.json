@@ -2,6 +2,21 @@
   "user": "justinburger",
   "repos": [
     {
+      "name": "justinburger.com",
+      "url": "https://github.com/justinburger/justinburger.com",
+      "description": "Source for justinburger.com: projects, blog and links. Built with Hugo.",
+      "homepage": "https://justinburger.com",
+      "language": "HTML",
+      "license": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-11-30T17:59:40Z",
+      "updated": "2026-11-30T17:59:54Z"
+    },
+    {
       "name": "poe-extender-rain-box",
       "url": "https://github.com/justinburger/poe-extender-rain-box",
       "description": "3D-printed rain box for a 4-port PoE extender: printed DIN rail, tool-free cover, no supports, no hardware. CadQuery source, STL/STEP and a ready-to-print Bambu Studio project.",

@@ -34,6 +34,7 @@ disableKinds = ["taxonomy", "term"]
   [params.projects]
     showForks = false   # true lists forks of other people's repositories too
     hide = []           # repository names to leave off the list, e.g. ["AppIn59"]
+    inactiveAfterMonths = 24   # leave out repositories with no push for this long; 0 lists them all
     homeCount = 6       # how many repositories the home page shows
 
 [menus]

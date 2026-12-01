@@ -34,7 +34,7 @@
     {{- $carded := slice }}
     {{- range $projects }}{{ with .Params.repo }}{{ $carded = $carded | append . }}{{ end }}{{ end }}
     {{- $rest := slice }}
-    {{- range partial "repos.html" . }}{{ if not (in $carded .name) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+    {{- range (partial "repos.html" .).shown }}{{ if not (in $carded .name) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
     {{- with $rest }}
     <h3 class="label sub">More on GitHub</h3>
     {{ partial "repo-list.html" (dict "repos" (first (site.Params.projects.homeCount | default 6) .)) }}

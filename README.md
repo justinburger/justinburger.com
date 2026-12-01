@@ -48,8 +48,9 @@ writes `data/repos.json`. The templates read that file.
 python3 scripts/fetch_repos.py
 ```
 
-Forks are left out. To change that, or to hide a repository, edit
-`[params.projects]` in `hugo.toml`.
+Forks are left out, and so are repositories with no push in the last 24
+months. To change either, or to hide a repository, edit `[params.projects]`
+in `hugo.toml`.
 
 ## Everything else
 

@@ -2,7 +2,7 @@
 title: "PoE Extender Rain Box"
 summary: "A 3D printed enclosure that lets a small PoE extender live outdoors, on a wall or a pole, in heavy rain."
 repo: "poe-extender-rain-box"
-weight: 20
+weight: 30
 image: "closed.png"
 imageFit: "contain"
 ---

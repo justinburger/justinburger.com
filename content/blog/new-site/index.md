@@ -8,7 +8,7 @@ Howdy. For a long time this domain pointed at an about.me page: a job title and 
 
 It has three parts:
 
-- [Projects](/projects/): things I have built and published, plus the full list of my public GitHub repositories.
+- [Projects](/projects/): things I have built and published, plus my public GitHub repositories that are still active.
 - [Blog](/blog/): this page and whatever comes after it.
 - [Links](/links/): where else to find me.
 

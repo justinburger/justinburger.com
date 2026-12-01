@@ -6,16 +6,20 @@
     <div>
       <h1>{{ .Title }}</h1>
       {{- with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+      {{- with $repo }}
       <ul class="meta">
-        {{- with $repo.language }}<li>{{ partial "lang-dot.html" . }}</li>{{ end }}
-        {{- with $repo.license }}<li>{{ . }} license</li>{{ end }}
-        {{- with $repo.updated }}<li>Updated {{ time.AsTime . | time.Format "Jan 2006" }}</li>{{ end }}
-        {{- if gt ($repo.stars | default 0) 0 }}<li>&#9733; {{ $repo.stars }}</li>{{ end }}
+        {{- with .language }}<li>{{ partial "lang-dot.html" . }}</li>{{ end }}
+        {{- with .license }}<li>{{ . }} license</li>{{ end }}
+        {{- with .updated }}<li>Updated {{ time.AsTime . | time.Format "Jan 2006" }}</li>{{ end }}
+        {{- if gt (.stars | default 0) 0 }}<li>&#9733; {{ .stars }}</li>{{ end }}
       </ul>
+      {{- end }}
+      {{- if or $repo.url .Params.links }}
       <p class="actions">
         {{- with $repo.url }}<a class="btn" href="{{ . }}">View on GitHub <span aria-hidden="true">&#8599;</span></a>{{ end }}
         {{- range .Params.links }}<a class="btn" href="{{ .url }}">{{ .name }}</a>{{ end }}
       </p>
+      {{- end }}
     </div>
   </header>
   <div class="wrap split body-row">

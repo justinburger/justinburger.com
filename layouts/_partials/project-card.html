@@ -10,11 +10,13 @@
   <div class="card-body">
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ or .Params.summary .Summary | plainify }}</p>
+    {{- with $repo }}
     <ul class="meta">
-      {{- with $repo.language }}<li>{{ partial "lang-dot.html" . }}</li>{{ end }}
-      {{- with $repo.license }}<li>{{ . }}</li>{{ end }}
-      {{- with $repo.updated }}<li>Updated {{ time.AsTime . | time.Format "Jan 2006" }}</li>{{ end }}
-      {{- if gt ($repo.stars | default 0) 0 }}<li>&#9733; {{ $repo.stars }}</li>{{ end }}
+      {{- with .language }}<li>{{ partial "lang-dot.html" . }}</li>{{ end }}
+      {{- with .license }}<li>{{ . }}</li>{{ end }}
+      {{- with .updated }}<li>Updated {{ time.AsTime . | time.Format "Jan 2006" }}</li>{{ end }}
+      {{- if gt (.stars | default 0) 0 }}<li>&#9733; {{ .stars }}</li>{{ end }}
     </ul>
+    {{- end }}
   </div>
 </article>

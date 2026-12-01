@@ -1,7 +1,15 @@
 {{ define "main" }}
-{{- $repos := partial "repos.html" . }}
-{{- $forks := 0 }}
-{{- with hugo.Data.repos }}{{ $forks = len (where .repos "fork" true) }}{{ end }}
+{{- $list := partial "repos.html" . }}
+{{- $repos := $list.shown }}
+{{- /* A plain sentence for what the list leaves out, e.g. "8 repositories untouched for over 2 years and 9 forks are left out." */ -}}
+{{- $left := slice }}
+{{- if gt $list.older 0 }}
+  {{- $span := cond (eq (mod $list.months 12) 0) (printf "%d %s" (div $list.months 12) (cond (eq $list.months 12) "year" "years")) (printf "%d months" $list.months) }}
+  {{- $left = $left | append (printf "%d %s untouched for over %s" $list.older (cond (eq $list.older 1) "repository" "repositories") $span) }}
+{{- end }}
+{{- if gt $list.forks 0 }}
+  {{- $left = $left | append (printf "%d %s of other people's projects" $list.forks (cond (eq $list.forks 1) "fork" "forks")) }}
+{{- end }}
 <section class="page-head wrap split">
   <p class="label">Projects</p>
   <div>
@@ -30,12 +38,12 @@
   <header class="band-head">
     <span class="band-num">02</span>
     <h2 id="h-github">On GitHub</h2>
-    <p class="band-note">{{ len $repos }} public {{ cond (eq (len $repos) 1) "repository" "repositories" }}, newest first.</p>
+    <p class="band-note">{{ len $repos }} active {{ cond (eq (len $repos) 1) "repository" "repositories" }}, newest first.</p>
   </header>
   <div class="band-body">
     {{ partial "repo-list.html" (dict "repos" $repos) }}
     <p class="more">
-      {{- if and (gt $forks 0) (not site.Params.projects.showForks) }}<span class="quiet">{{ $forks }} forks of other people's projects are left out.</span> {{ end -}}
+      {{- with $left }}<span class="quiet">{{ delimit . " and " }} {{ cond (eq (add $list.older $list.forks) 1) "is" "are" }} left out.</span> {{ end -}}
       <a href="https://github.com/{{ site.Params.github }}?tab=repositories">See everything on GitHub <span aria-hidden="true">&#8599;</span></a>
     </p>
   </div>

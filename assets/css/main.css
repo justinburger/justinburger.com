@@ -678,6 +678,38 @@ h3 {
   padding-top: 0.6rem;
 }
 
+/* With an odd number of cards the first one leads: full width, picture beside the text. */
+@media (min-width: 46rem) {
+  .cards > .card:first-child:nth-last-child(odd):not(:only-child) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .cards > .card:first-child:nth-last-child(odd):not(:only-child) .card-media {
+    flex: 0 0 58%;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .cards > .card:first-child:nth-last-child(odd):not(:only-child) .card-body {
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.75rem 2rem;
+  }
+
+  .cards > .card:first-child:nth-last-child(odd):not(:only-child) h3 {
+    font-size: 1.9rem;
+  }
+
+  .cards > .card:first-child:nth-last-child(odd):not(:only-child) p {
+    font-size: 1.04rem;
+  }
+
+  .cards > .card:first-child:nth-last-child(odd):not(:only-child) .meta {
+    margin-top: 0;
+  }
+}
+
 /* ---------- repository list ---------- */
 
 .repos {
@@ -919,6 +951,13 @@ h3 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
   margin-block: 1.75em;
+}
+
+/* Equal frames whatever shape the two pictures are. */
+.pair img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: contain;
 }
 
 .prose code {

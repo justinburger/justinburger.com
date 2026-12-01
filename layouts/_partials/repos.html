@@ -1,12 +1,25 @@
-{{- /* The public repositories to show, newest push first. Returns a slice. */ -}}
-{{- $hide := site.Params.projects.hide | default slice -}}
-{{- $showForks := site.Params.projects.showForks | default false -}}
-{{- $out := slice -}}
+{{- /* Which public repositories to list. Returns a dict:
+       shown  the repositories to list, newest push first
+       older  how many were left out for having no recent push
+       forks  how many forks were left out */ -}}
+{{- $cfg := site.Params.projects -}}
+{{- $hide := $cfg.hide | default slice -}}
+{{- $showForks := $cfg.showForks | default false -}}
+{{- $months := int ($cfg.inactiveAfterMonths | default 0) -}}
+{{- $cutoff := now.AddDate 0 (mul -1 $months) 0 -}}
+{{- $shown := slice -}}
+{{- $older := 0 -}}
+{{- $forks := 0 -}}
 {{- with hugo.Data.repos -}}
   {{- range .repos -}}
-    {{- if and (or $showForks (not .fork)) (not (in $hide .name)) -}}
-      {{- $out = $out | append . -}}
+    {{- if in $hide .name -}}
+    {{- else if and .fork (not $showForks) -}}
+      {{- $forks = add $forks 1 -}}
+    {{- else if and (gt $months 0) .updated ((time.AsTime .updated).Before $cutoff) -}}
+      {{- $older = add $older 1 -}}
+    {{- else -}}
+      {{- $shown = $shown | append . -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return $out -}}
+{{- return dict "shown" $shown "older" $older "forks" $forks "months" $months -}}
