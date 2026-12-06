@@ -1,38 +1,40 @@
 ---
 title: "Microclimate Field Nodes"
-summary: "Thirty battery-powered LoRa weather sensors for comparing microclimates around the farm: temperature, humidity, sunlight and rain every five minutes, from a 3D printed enclosure on two AA cells."
+summary: "Battery-powered LoRa sensor nodes for comparing microclimates around the farm: weather, soil moisture and wind, from 3D printed enclosures on two AA cells."
 repo: "microclimate-nodes"
 weight: 20
 image: "node.png"
 imageFit: "contain"
 ---
 
-Thirty battery-powered LoRa sensors that report temperature, humidity, sunlight and falling water (rain or sprinklers) every five minutes, so the microclimates around the farm can be compared: greenhouses, open ground, under trees.
+Battery-powered LoRa sensor nodes for comparing the microclimates around the farm: greenhouses, open ground, under trees, in the soil and in the wind. Four kinds of node share one board, one pair of AA cells, one radio packet, one gateway and one server, so any mix of them reports to the same place.
 
-Each node is one printed ASA enclosure about 120 mm across that clamps to a post and is designed to run for years on two lithium AA cells.
+Each node is a printed ASA enclosure that clamps to a post and is designed to run for years on two lithium AA cells.
 
-> **Status on 29 November 2026: printing has started, nothing is assembled yet.** The enclosures slice cleanly, both firmwares compile, and the receive side passes its 20 tests. No firmware has run on a board, so sleep current, sensors and radio range are unmeasured.
+> **Status on 5 December 2026: designed and sliced, not yet proven on hardware.** The four nodes and the gateway box are drawn, checked in CAD and sliced with no supports. Every firmware build compiles and the receive side passes its 30 tests. Printing of the weather node started on 29 November, and the other three nodes were added on 5 December. No firmware has run on a board, so sleep current, sensors and radio range are unmeasured.
 
-## At a glance
+## Four nodes
 
-| | |
-|---|---|
-| **Temperature and humidity** | Sensirion SHT41 inside a louvred radiation shield |
-| **Sunlight** | VEML7700 under a printed 0.8 mm white ASA window, at funnel-rim height so nothing shades it |
-| **Rain and sprinklers** | 100 cm² funnel into a printed tipping bucket, about 0.3 mm per tip, counted by a Hall switch through the wall |
-| **Reporting** | Every 5 minutes, every minute while the bucket is tipping |
-| **Radio** | LoRa at 918.0 MHz, every node straight to one gateway (a star, not a mesh) |
-| **Power** | Two lithium AA cells, about 0.8 mAh a day by estimate |
-| **Cost** | About $44 per node with filament |
-| **Printing** | About 12 hours and 295 g of white ASA per node, two plates, no supports |
+| | Measures | With | Prints in | Costs about |
+|---|---|---|---|---|
+| **Weather** | Air temperature, humidity, sunlight, rain and sprinklers | SHT41, VEML7700 and a printed tipping bucket | 12 hours, 296 g | $44 |
+| **Temperature and humidity** | Air temperature and humidity | SHT41 | 7 hours, 152 g | $34 |
+| **Soil** | Soil water tension at two depths, and soil temperature | Two Irrometer Watermark sensors and a thermistor probe | 4 hours, 111 g | $125 with two sensors |
+| **Wind** | Mean wind speed and a three-second gust | A printed three-cup rotor and a reed switch | 5 hours, 117 g | $30 |
+
+{{< pair "th-post.png|Temperature and humidity node: a round pod with a cone roof over a louvred radiation shield" "soil-post.png|Soil node on a stake, three sensor cables running down to the ground" "wind-post.png|Wind node on a stake: three cone cups turning over the round pod" >}}
+
+Every node reports one 22-byte packet every five minutes at 918 MHz, straight to one gateway.
 
 ## How it works
 
-A node wakes, reads its sensors, sends one 22-byte packet and goes back to sleep. The gateway listens all the time and forwards every packet over WiFi to a small ingest service, which checks it, stores the raw values and applies calibration when the data is read. From there the readings go to the same dashboards as the rest of the farm's monitoring. The gateway has its own printed box and is powered over its Ethernet cable.
+A node wakes, reads its sensors, sends its packet and goes back to sleep. The gateway listens all the time and forwards every packet over WiFi to a small ingest service, which checks it, stores the raw values and applies calibration when the data is read. From there the readings go to the same dashboards as the rest of the farm's monitoring. The gateway has its own printed box and is powered over its Ethernet cable.
 
-Nodes send raw sensor values and a running count of bucket tips. Calibration lives on the server, so correcting a node re-scales its whole history, and a lost packet never loses rain.
+Nodes send raw sensor values. Calibration lives on the server, so correcting a node re-scales its whole history. The weather node sends a running count of bucket tips, so a lost packet never loses rain.
 
-## The enclosure
+## The weather node
+
+The first and largest node: air temperature, humidity, sunlight and falling water (rain or sprinklers), reporting every minute while it rains.
 
 {{< pair "node-exploded.png|Exploded view of the seven printed parts: screen, funnel, bucket, body, lid, shield and sensor carrier" "node-section.png|North-south section through the funnel, the tipping bucket, the dry electronics pod and the radiation shield" >}}
 
@@ -44,15 +46,38 @@ Seven printed parts, no supports:
 - **Lid.** Closes the pod from below, where water cannot pool on the joint. It carries the board, the AA holder and the light sensor's mast.
 - **Shield.** A roof cone and five louvres around the temperature and humidity sensor, with a carrier that snaps in so a sensor can be swapped without opening the pod.
 
+## The temperature and humidity node
+
+Where rain and sunlight are not needed, a round pod with a cone roof sits over the same radiation shield and the same sensor carrier as the weather node, so the two kinds read alike. It prints on one plate instead of two and has two bodies: one clamps to a post, the other hangs from above by an eye on its roof.
+
+## The soil node
+
+Two Irrometer Watermark sensors, buried at two depths, and a sealed thermistor probe beside them. The reading is soil water tension in centibars, the unit irrigation guidance is written in, so it means the same thing in sand and in clay.
+
+A Watermark is only a resistor, which suits a node on two AA cells: it reads the same at 2.7 volts as at 3.3 and draws nothing between readings. Direct current would corrode it, and wet soil joins every buried sensor to every other, so each one hangs between two pins of its own and is read with equal and opposite pulses a tenth of a millisecond long.
+
+Each sensor cable comes up through a gland in the lid, straight into two lever connectors, so a sensor can be changed in the field with no tools and no solder.
+
+## The wind node
+
+A cup anemometer on the same round pod. The rotor is one printed piece, 140 mm across, with three cone cups. It turns on two small ball bearings at the top of a hollow tower, and a magnet in its base passes a reed switch once a turn. The node reports the mean speed and the fastest three seconds.
+
+Two numbers are estimates until a node has run beside a reference station: the metres of wind per turn, and the speed at which the rotor starts to move, about 1 m/s.
+
+Inside the two newest nodes, the soil node's lid and a section through the wind node:
+
+{{< pair "soil-lid.png|The soil node's lid: six lever connectors in a rack over three cable gland nuts, the board behind them and the AA holder at the back" "wind-section.png|Section through the wind node: the rotor on its bearings at the top of a hollow tower, the reed switch on a mast inside it" >}}
+
 ## Why it is built this way
 
 - **A star, not a mesh.** One hop covers the farm and a node is awake for about 0.2 seconds every five minutes. A true mesh needs relays that listen all the time, roughly 100 times the power.
 - **Batteries, not solar.** At about 0.8 mAh a day a panel buys nothing, and lithium AAs are rated from -40 to 60 °C with nothing to charge.
 - **Raw values on the air, calibration on the server.** A node never needs reflashing to correct a reading.
 - **Every packet carries a keyed check.** Other LoRa traffic on the channel cannot write to the database.
+- **One board and one packet for every kind of node.** A new sensor is a new lid and a firmware build. The gateway does not change.
 
 ## What comes next
 
-Three nodes and the gateway get built first and run through a test table: the AA supply, sleep current under 25 µA, bucket volume, the light window and radio range. Thirty get ordered only after that, and then all thirty run side by side for 48 hours to measure their offsets.
+Three weather nodes and the gateway get built first and run through a test table: the AA supply, sleep current under 25 µA, bucket volume, the light window and radio range. Thirty get ordered only after that, and then all thirty run side by side for 48 hours to measure their offsets.
 
 The project is one repository: the enclosure CAD, the print recipe, the node and gateway firmware, the receive service and the build guide.
