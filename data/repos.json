@@ -2,6 +2,44 @@
   "user": "justinburger",
   "repos": [
     {
+      "name": "coop-solar-mount",
+      "url": "https://github.com/justinburger/coop-solar-mount",
+      "description": "3D-printed pan and tilt mount that puts a Run-Chicken door's solar panel on welded-wire mesh: two thumb knobs, clips instead of the panel's ears, no supports. Python (manifold3d) source, STLs and a ready-to-print Bambu Studio project.",
+      "homepage": "",
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "3d-printing",
+        "bambu-lab",
+        "chicken-coop",
+        "manifold3d",
+        "outdoor",
+        "pan-tilt",
+        "solar-panel"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-12-07T02:05:33Z",
+      "updated": "2026-12-07T02:05:41Z"
+    },
+    {
+      "name": "justinburger.com",
+      "url": "https://github.com/justinburger/justinburger.com",
+      "description": "Source for justinburger.com: projects, blog and links. Built with Hugo.",
+      "homepage": "https://justinburger.com",
+      "language": "HTML",
+      "license": "",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-11-30T17:59:40Z",
+      "updated": "2026-12-06T07:12:36Z"
+    },
+    {
       "name": "microclimate-nodes",
       "url": "https://github.com/justinburger/microclimate-nodes",
       "description": "LoRa microclimate field nodes: enclosure CAD, node and gateway firmware, receive side, print scripts",
@@ -23,22 +61,7 @@
       "fork": false,
       "archived": false,
       "created": "2026-12-01T17:06:03Z",
-      "updated": "2026-12-01T17:06:09Z"
-    },
-    {
-      "name": "justinburger.com",
-      "url": "https://github.com/justinburger/justinburger.com",
-      "description": "Source for justinburger.com: projects, blog and links. Built with Hugo.",
-      "homepage": "https://justinburger.com",
-      "language": "HTML",
-      "license": "",
-      "topics": [],
-      "stars": 0,
-      "forks": 0,
-      "fork": false,
-      "archived": false,
-      "created": "2026-11-30T17:59:40Z",
-      "updated": "2026-12-01T16:48:57Z"
+      "updated": "2026-12-06T07:12:34Z"
     },
     {
       "name": "poe-extender-rain-box",
