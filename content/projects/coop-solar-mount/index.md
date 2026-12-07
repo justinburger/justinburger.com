@@ -11,6 +11,8 @@ The automatic door on our chicken coop is powered by a small solar panel on a lo
 
 The panel's own mounting ears are not used. Four clips hold it by its plastic rim, so a broken ear can be cut off and forgotten.
 
+It is the companion to the [Coop Door Adapter](/projects/coop-door-adapter/), which mounts the door itself on the same wire.
+
 {{< pair "aimed.png|The mount on welded wire with the panel swung 60 degrees to one side and tilted 45 degrees" "back.png|From behind: the arm's fork, the turret, the cradle's two lugs and both thumb knobs" >}}
 
 > **Status on 6 December 2026: designed and sliced, not yet printed.** The panel was measured from tape photos, not with calipers, which is why it is held by sliding clips. The models pass their checks in CAD: no two parts share space, every screw reaches its insert, and the panel swings through its whole range without touching anything.

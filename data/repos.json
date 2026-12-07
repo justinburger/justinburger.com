@@ -22,7 +22,29 @@
       "fork": false,
       "archived": false,
       "created": "2026-12-07T02:05:33Z",
-      "updated": "2026-12-07T02:05:41Z"
+      "updated": "2026-12-07T03:07:57Z"
+    },
+    {
+      "name": "coop-door-adapter",
+      "url": "https://github.com/justinburger/coop-door-adapter",
+      "description": "3D-printed adapter that mounts a Run-Chicken automatic coop door on 1/2 x 1 in welded-wire mesh: the mesh is clamped between two plates and the door hangs on keyhole slots. Python (manifold3d) source, STLs and a ready-to-print Bambu Studio project.",
+      "homepage": "",
+      "language": "Python",
+      "license": "MIT",
+      "topics": [
+        "3d-printing",
+        "automatic-door",
+        "bambu-lab",
+        "chicken-coop",
+        "manifold3d",
+        "outdoor"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-12-07T03:07:09Z",
+      "updated": "2026-12-07T03:07:36Z"
     },
     {
       "name": "justinburger.com",
@@ -37,7 +59,7 @@
       "fork": false,
       "archived": false,
       "created": "2026-11-30T17:59:40Z",
-      "updated": "2026-12-06T07:12:36Z"
+      "updated": "2026-12-07T02:07:17Z"
     },
     {
       "name": "microclimate-nodes",
