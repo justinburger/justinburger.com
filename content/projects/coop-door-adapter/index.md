@@ -11,9 +11,11 @@ Automatic chicken doors are made to screw onto a wooden wall. Our coop's run has
 
 It clamps the mesh between a 13 mm front plate and a 6 mm back frame with 12 M3 screws in heat-set inserts. The door hangs on six keyhole slots in the front plate. Loosen six screws and the door lifts off.
 
-{{< pair "assembled.png|The adapter on welded wire with the door fitted, shown translucent" "exploded.png|Exploded view: back frame, cut mesh, front plate and shelf, door" >}}
+{{< pair "installed_front.jpg|The door hung on the printed adapter, on the welded wire of the coop" "installed_back.jpg|The adapter's back frame around the doorway, seen through the end wall of the run" >}}
 
-> **Status on 6 December 2026: designed and sliced. So far only the fit test has been printed.** The door's hole rows were estimated from photos, which is why the door hangs on keyholes.
+> **Status on 7 December 2026: printed and installed on the coop.** The door's hole rows were estimated from photos, which is why the door hangs on keyholes.
+
+{{< pair "assembled.png|The adapter on welded wire with the door fitted, shown translucent" "exploded.png|Exploded view: back frame, cut mesh, front plate and shelf, door" >}}
 
 ## How it works
 
